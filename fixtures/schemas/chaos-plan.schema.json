@@ -1,0 +1,64 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "MobileChaosPlan",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["target_summary", "scenarios"],
+  "properties": {
+    "target_summary": {
+      "type": "string"
+    },
+    "scenarios": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "category",
+          "title",
+          "hypothesis_what_breaks",
+          "primitive",
+          "primitive_args_json",
+          "expected_resilience",
+          "log_red_flags"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "category": {
+            "type": "string",
+            "enum": [
+              "LIFECYCLE_TEARING",
+              "UI_RACE_AND_DEBOUNCE",
+              "NETWORK_AND_DEPENDENCY_FAULT",
+              "BOUNDARY_DIRTY_INPUT",
+              "APM_JANK_AND_LEAK"
+            ]
+          },
+          "title": { "type": "string" },
+          "hypothesis_what_breaks": { "type": "string" },
+          "primitive": {
+            "type": "string",
+            "enum": [
+              "lifecycle_kill_and_restore",
+              "rotation_storm",
+              "rapid_tap_burst",
+              "rapid_back_after_tap",
+              "network_airplane_flap",
+              "apm_gfx_mem_audit",
+              "custom_adb_sequence"
+            ]
+          },
+          "primitive_args_json": {
+            "type": "string"
+          },
+          "expected_resilience": { "type": "string" },
+          "log_red_flags": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}

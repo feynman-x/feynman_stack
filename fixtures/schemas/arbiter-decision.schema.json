@@ -1,0 +1,97 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ArbiterDecision",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "round",
+    "verdict",
+    "summary",
+    "must_fix",
+    "rejected_findings",
+    "human_escalations"
+  ],
+  "properties": {
+    "round": {
+      "type": "integer"
+    },
+    "verdict": {
+      "type": "string",
+      "enum": ["APPROVED", "FIX_REQUIRED", "ESCALATE_TO_HUMAN"]
+    },
+    "summary": {
+      "type": "string"
+    },
+    "must_fix": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "id",
+          "source_reviewers",
+          "category",
+          "file",
+          "line_hint",
+          "problem",
+          "actionable_instruction"
+        ],
+        "properties": {
+          "id": { "type": "string" },
+          "source_reviewers": {
+            "type": "array",
+            "items": { "type": "string" }
+          },
+          "category": { "type": "string" },
+          "file": { "type": "string" },
+          "line_hint": { "type": "string" },
+          "problem": { "type": "string" },
+          "actionable_instruction": { "type": "string" }
+        }
+      }
+    },
+    "rejected_findings": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "source_reviewer",
+          "title",
+          "rejection_reason_code",
+          "explanation"
+        ],
+        "properties": {
+          "source_reviewer": { "type": "string" },
+          "title": { "type": "string" },
+          "rejection_reason_code": {
+            "type": "string",
+            "enum": [
+              "REJECTED_OVER_DEFENSIVE",
+              "FALSE_POSITIVE",
+              "OUT_OF_SCOPE_NIT",
+              "DUPLICATE"
+            ]
+          },
+          "explanation": { "type": "string" }
+        }
+      }
+    },
+    "human_escalations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["question", "context", "options"],
+        "properties": {
+          "question": { "type": "string" },
+          "context": { "type": "string" },
+          "options": {
+            "type": "array",
+            "items": { "type": "string" }
+          }
+        }
+      }
+    }
+  }
+}
